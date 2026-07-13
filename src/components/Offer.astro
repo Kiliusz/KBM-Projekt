@@ -1,0 +1,31 @@
+---
+interface OfferImage {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  id: string;
+  title: string;
+  text: string;
+  images: OfferImage[];
+}
+
+const { id, title, text, images } = Astro.props;
+---
+
+<div class="offer">
+  <div class="offer-text">
+    <div class="wrapper">
+      <h3>{title}</h3>
+      <p id={id} set:html={text} />
+    </div>
+  </div>
+  <div class="offer-img">
+    <div class="wrapper">
+      {images.map((image) => (
+        <img src={image.src} alt={image.alt} />
+      ))}
+    </div>
+  </div>
+</div>

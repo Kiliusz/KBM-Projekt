@@ -1,0 +1,18 @@
+---
+interface Props {
+  img: string;
+  alt: string;
+  title: string;
+  text: string;
+}
+
+const { img, alt, title, text } = Astro.props;
+---
+
+<div class="branch">
+  <img src={img} alt={alt} />
+  <div class="branch-text">
+    <h3>{title}</h3>
+    <p>{text}</p>
+  </div>
+</div>

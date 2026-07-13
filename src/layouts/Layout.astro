@@ -1,0 +1,49 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "KBM Projekt Biuro Projektowe Wrocław",
+  description = "Projektujemy sieci i instalacje sanitarne oraz mechaniczne. Opracowanie projektów budowlanych i wykonawczych. Obsługa architektów, biur projektowych oraz klientów indywidualnych.",
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pl-PL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="Projekty instalacji sanitarnych, biuro projektowe Wrocław, pracownia projektowa Wrocław,"
+    />
+    <meta
+      name="google-site-verification"
+      content="-0H9JhRJU9VicnN_-NpvDE97S3VD7Fk0TQIy7iKnmVg"
+    />
+    <meta name="theme-color" content="#0e2233" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" type="image/png" href="/img/favicon.png" />
+    <ClientRouter />
+  </head>
+  <body>
+    <Navbar />
+    <slot />
+    <Footer />
+  </body>
+</html>

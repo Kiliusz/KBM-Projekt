@@ -1,0 +1,14 @@
+---
+interface Props {
+  img: string;
+  alt: string;
+  text: string;
+}
+
+const { img, alt, text } = Astro.props;
+---
+
+<div class="contact-card">
+  <img src={img} alt={alt} />
+  <p set:html={text} />
+</div>

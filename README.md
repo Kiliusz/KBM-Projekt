@@ -1,13 +1,22 @@
 # KBM-Projekt
 
-This is my website built for my primary activity. This site works as business card.
-I used only HTML and CSS. I wanted to code some stuff such as mobile (hamburger) menu with pure CSS.
+Website for KBM Projekt, a sanitary/mechanical installations design office in Wrocław. Works as a business card site.
 
-This is my second "site"\*. Mostly for practice but alse to make bussiness card.
+## Built with
 
-## Build with
+- [Astro](https://astro.build) — static site generator, componentized pages (`src/components`, `src/layouts`)
+- Plain CSS (`src/styles/global.css`)
 
-- HTML
-- CSS
+## Development
 
-\*project is too exaggerated word
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs static site to ./dist
+npm run preview  # preview the production build
+```
+
+## Deployment (Cloudflare Pages)
+
+- Build command: `npm run build`
+- Build output directory: `dist`

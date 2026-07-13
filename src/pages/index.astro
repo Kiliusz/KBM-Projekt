@@ -1,0 +1,119 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Card from "../components/Card.astro";
+import Branch from "../components/Branch.astro";
+
+const cards = [
+  {
+    img: "/img/heating.jpg",
+    alt: "Głowica termostatyczna",
+    title: "Instalacje grzewcze",
+    text: "Instalacje ogrzewań mieszkaniowych, domowych, przemysłowych. Ogrzewanie grzejnikowe, podłogowe. Kotłownie gazowe oraz na paliwa stałe.",
+    href: "/oferta#goToHeat",
+  },
+  {
+    img: "/img/klima.jpg",
+    alt: "agregat klimatyzacji",
+    title: "Klimatyzacja",
+    text: "Klimatyzacja domowa i przemysłowa. Systemy split, multisplit oraz VRF. Układy wody lodowej.",
+    href: "/oferta#goToAirCo",
+  },
+  {
+    img: "/img/vent.jpg",
+    alt: "instalacja wentylacji",
+    title: "Wentylacja",
+    text: "Wentylacja mechaniczna bytowa oraz przemysłowa. Wentylacja miejscowa oraz ogólna. Odciągi, okapy, ssawki.",
+    href: "/oferta#goToVent",
+  },
+  {
+    img: "/img/gaz.jpg",
+    alt: "zawory gazu",
+    title: "Instalacje gazowe",
+    text: "Sieci, przyłącza oraz instalacje gazowe niskiego i średniego ciśnienia. Gaz dla domu i przemysłu.",
+    href: "/oferta#goToGas",
+  },
+  {
+    img: "/img/woda.png",
+    alt: "wodomierz",
+    title: "Instalacje wodociągowe",
+    text: "Sieci, przyłącza oraz instalacje wodociągowe w budownictwie mieszkaniowym i przemysłowym. Instalacje wody bytowej oraz przeciwpożarowej.",
+    href: "/oferta#goToWater",
+  },
+  {
+    img: "/img/kan.jpg",
+    alt: "studnia kanalizacyjna",
+    title: "Instalacje kanalizacyjne",
+    text: "Kanalizacja sanitarna oraz deszczowa. Układy grawitacyjne, tłoczne lub podciśnieniowe. Przydomowe oczyszczalnie lub zbiorniki bezodpływowe.",
+    href: "/oferta#goToSewer",
+  },
+];
+
+const branches = [
+  {
+    img: "/img/factory.svg",
+    alt: "ikona fabryki",
+    title: "Projekty dla przemysłu",
+    text: "Hale produkcyjne, hale magazynowe. Infrastruktura towarzysząca przy budynkach.",
+  },
+  {
+    img: "/img/hotel.svg",
+    alt: "ikona hotelu",
+    title: "Projekty dla branży deweloperskiej",
+    text: "Budynki wielorodzinne, wieżowce, garaże podziemne, hotele wraz z infrastrukturą.",
+  },
+  {
+    img: "/img/home.svg",
+    alt: "ikona domku",
+    title: "Projekty dla budownictwa jednorodzinnego",
+    text: "Projekty wszystkich instalacji i przyłączy dla domów jednorodzinnych, współpraca z Inwestorami i Architektami.",
+  },
+  {
+    img: "/img/pipes.svg",
+    alt: "ikona zaworu",
+    title: "Projekty sieci sanitarnych",
+    text: "Sieci wodociągowe, kanalizacyjne, gazowe. Odwodnienia dróg.",
+  },
+];
+---
+
+<Layout>
+  <header class="header-main">
+    <div class="wrapper">
+      <span class="eyebrow">Biuro projektowe · Wrocław</span>
+      <h1><span class="hero">Projekty</span> instalacji sanitarnych</h1>
+      <h3>
+        Wentylacja, klimatyzacja, ogrzewanie, wodociągi, kanalizacja, gaz
+        <br />
+        Instalacje w budownictwie przemysłowym, deweloperskim, mieszkaniowym
+      </h3>
+      <div class="header-actions">
+        <a href="/kontakt" class="btn">Napisz do nas</a>
+        <a href="/oferta" class="btn btn-ghost">Zobacz ofertę</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrapper section-intro">
+      <span class="kicker">Nasze usługi</span>
+      <h2>Kompleksowy zakres instalacji</h2>
+      <p>
+        Projektujemy wszystkie branże sanitarne i mechaniczne — od pojedynczej
+        instalacji po pełną dokumentację obiektu.
+      </p>
+    </div>
+    <main class="wrapper cards">
+      {cards.map((card) => <Card {...card} />)}
+    </main>
+  </section>
+
+  <section class="branches">
+    <div class="wrapper section-intro section-intro--light">
+      <span class="kicker">Dla kogo projektujemy</span>
+      <h2>Sektory, w których działamy</h2>
+    </div>
+    <div class="wrapper">
+      {branches.map((branch) => <Branch {...branch} />)}
+    </div>
+  </section>
+</Layout>

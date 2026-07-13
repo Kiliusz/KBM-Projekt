@@ -1,0 +1,175 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Offer from "../components/Offer.astro";
+
+const offers = [
+  {
+    id: "goToVent",
+    title: "Projekty instalacji wentylacji",
+    text: `Wykonujemy projekty instalacji wentylacji dla przemysłu i usług.
+      Wentylacja bytowa i technologiczna w halach produkcyjnych oraz
+      magazynowych. Projekty wentylacji dla gastronomii - okapy
+      kuchenne. Wentylacja miejscowa i ogólna w warsztatach obróbki
+      metalów, spawalniach i innych zakładach przemysłowych.
+      Projektujemy wentylację dla pomieszczeń zagrożonych wybuchem (EX).
+      <br />
+      Projekty wentylacji mechanicznej - bytowej w biurach, hotelach,
+      szkołach i innych budynkach usługowych i użyteczności publicznej.
+      Projektujemy wentylację garaży (w tym wentylację oddymiającą).
+      <br />
+      Oferujemy indywidualne projekty wentylacji mechanicznej dla domów
+      jednorodzinnych (rekuperacja) w oparciu o wiodących producentów
+      urządzeń.`,
+    images: [
+      { src: "/img/vent2.jpg", alt: "wentylacja na dachu" },
+      { src: "/img/vent3.jpg", alt: "rekuperacja" },
+      { src: "/img/vent4.jpg", alt: "nawiewnik" },
+      { src: "/img/vent5.jpg", alt: "czerpnia" },
+    ],
+  },
+  {
+    id: "goToAirCo",
+    title: "Projekty instalacji klimatyzacji",
+    text: `Wykonujemy projekty instalacji klimatyzacji jako systemy split,
+      multi-split, układy wody lodowej, układy ze zmiennym przepływem
+      czynnika chłodniczego VRV (VRF)
+      <br />
+      Projektujemy kompleksowe rozwiązania zarówno dla Klienta
+      indywidualnego oraz dla przemysłu i usług.`,
+    images: [
+      { src: "/img/klima2.jpg", alt: "agregat split" },
+      { src: "/img/klima3.jpg", alt: "agregat duży" },
+      { src: "/img/klima4.jpg", alt: "klimatyzator" },
+      { src: "/img/klima5.jpg", alt: "agregaty vrf" },
+    ],
+  },
+  {
+    id: "goToHeat",
+    title: "Projekty instalacji ogrzewania",
+    text: `Projektujemy systemy grzewcze dla budynków biurowych,
+      przemysłowych, hal magazynowych oraz budownictwa mieszkaniowego
+      wielo i jednorodzinnego.
+      <br />
+      Wykonujemy projekty kotłowni dużych i małych mocy. Kotłownie
+      gazowe, olejowe, na paliwa stałe. Sporządzamy projekty węzłów
+      cieplnych.
+      <br />
+      Dobieramy odpowiednie rozwiązania w zależności od zapotrzebowania
+      i wytycznych Inwestorów. Wykonujemy projekty ogrzewań wodnych
+      (grzejniki, ogrzewanie płaszczyznowe - podłogowe, nagrzewnice
+      wodne). Projektujemy instalacje grzewcze w oparciu o promienniki.
+      <br />
+      Wykonujemy indywidualne projekty ogrzewań podłogowych oraz dobory
+      źródła ciepła (kotły gazowe, pompy ciepła i inne).`,
+    images: [
+      { src: "/img/heating2.jpg", alt: "rozdzielacz CO" },
+      { src: "/img/heating3.jpg", alt: "grzejnik" },
+      { src: "/img/heating4.jpg", alt: "podłogówka" },
+      { src: "/img/heating5.jpg", alt: "kocioł gazowy" },
+    ],
+  },
+  {
+    id: "goToWater",
+    title: "Projekty sieci i instalacji wodociągowych",
+    text: `Projektujemy sieci, przyłącza oraz instalacje wodociągowe w
+      budownictwie przemysłowym, usługowym, wielo i jednorodzinnym.
+      Wykonujemy projekty instalacji i sieci wodnych bytowych oraz ppoż.
+      Dobieramy rozwiązania natrysków awaryjnych oraz oczomyjek.
+      <br />
+      Wykonujemy projekty instalacji wody zimnej, ciepłej oraz
+      cyrkulacji CWU. Dobieramy systemy podgrzewu CWU stosownie do
+      danego obiektu oraz ewentualnych wymagań Inwestorów.
+      <br />
+      Sporządzamy dokumentacje projektowe instalacji wodnych
+      hydrantowych.`,
+    images: [
+      { src: "/img/water2.jpg", alt: "plan instalacji" },
+      { src: "/img/water3.jpg", alt: "wodomierz" },
+      { src: "/img/water4.jpg", alt: "hydrant wewnętrzny" },
+      { src: "/img/water5.jpg", alt: "kran" },
+    ],
+  },
+  {
+    id: "goToSewer",
+    title: "Projekty sieci i instalacji kanalizacyjnych",
+    text: `Projektujemy instalacje, sieci i przyłącza kanalizacji sanitarnych
+      i deszczowych, grawitacyjnych i ciśnieniowych zarówno dla
+      budownictwa przemysłowego czy deweloperskiego, jak i dla domów
+      jednorodzinnych.
+      <br />
+      Wykonujemy projekty odwodnień dachów hal i budynków biurowych w
+      systemie grawitacyjnym lub podciśnieniowym (np. Pluvia).
+      <br />
+      Dobieramy rozwiązania projektowe dla Inwestorów indywidualnych
+      zgodne z występującymi na działce warunkami (projekty przyłączenia
+      do sieci kanalizacji sanitarnej lub projekty szczelnych zbiorników
+      bezodpływowych, czy przydomowych oczyszczalni ścieków w przypadku
+      braku możliwości przyłączenia).`,
+    images: [
+      { src: "/img/kan2.jpg", alt: "syfon" },
+      { src: "/img/kan3.jpg", alt: "rury pcv" },
+      { src: "/img/kan4.jpg", alt: "deszczówka" },
+      { src: "/img/kan5.jpg", alt: "rury kanalizacyjne" },
+    ],
+  },
+  {
+    id: "goToGas",
+    title: "Projekty sieci i instalacji gazowych",
+    text: `Projektujemy sieci, przyłącza i instalacje gazowe wewnętrzne i
+      zewnętrzene zarówno dla przemysłu, jak i budownictwa
+      mieszkaniowego (w tym dla domów jednorodzinnych).
+      <br />
+      Dobieramy rozwiązania ogrzewań gazowych np. nagrzewnice gazowe,
+      moduły gazowe w centralach wentylacyjnych oraz ogrzewanie
+      promiennikami gazowymi.
+      <br />
+      Sporządzamy kompleksowe opracowania projektowe dla instalacji i
+      sieci gazowych niskiego i średniego ciśnienia, w tym szafki i
+      punkty pomiarowe oraz redukcyjno-pomiarowe.`,
+    images: [
+      { src: "/img/gas2.jpg", alt: "gazomierz" },
+      { src: "/img/gas3.jpg", alt: "szafka gazowa" },
+      { src: "/img/gas4.jpg", alt: "kuchenka gazowa" },
+      { src: "/img/gas5.jpg", alt: "armatura gazowa" },
+    ],
+  },
+  {
+    id: "goToEnergy",
+    title: "Świadectwa, charakterystyki energetyczne",
+    text: `Sporządzamy świadectwa oraz charakterystyki energetyczne wraz z
+      analizą możliwości racjonalnego wykorzystania wysokoefektywnych
+      systemów alternatywnych zaopatrzenia w energię i ciepło. niezbędne
+      do projektów budowlanych. Dokmenty sporządzamy dla każdego rodzaju
+      budynku.
+      <br />
+      Wykonujemy OZC (obliczeniowe zapotrzebowanie na ciepło). Jest to
+      dokument pozwalający dobrać odpowiednie źródło ciepła oraz
+      oszacować roczne zużycie energii na potrzeby ogrzewania,
+      chłodzenia, wentylacji oraz przygotowania ciepłej wody użytkowej.`,
+    images: [
+      { src: "/img/char2.jpg", alt: "turbina wiatrowa" },
+      { src: "/img/char3.jpg", alt: "certyfikat energetyczny" },
+      { src: "/img/char4.jpg", alt: "etykieta energetyczna" },
+      { src: "/img/char5.jpg", alt: "skarbonka" },
+    ],
+  },
+];
+---
+
+<Layout title="Projektowanie instalacji sanitarnych Wrocław | KBM Projekt">
+  <header class="header-offer">
+    <div class="wrapper">
+      <h1>Projektowanie instalacji sanitarnych Wrocław</h1>
+      <h3>
+        Oferujemy kompleksowe opracowania dokumentacji projektowej w zakresie
+        sieci i instalacji sanitarnych i mechanicznych, w tym doradztwo
+        techniczne. Wykonujemy projekty budowlane, wykonawcze, powykonawcze
+        oraz koncepcje:
+      </h3>
+    </div>
+  </header>
+
+  <section class="offers">
+    {offers.map((offer) => <Offer {...offer} />)}
+  </section>
+</Layout>

@@ -1,0 +1,27 @@
+---
+const links = [
+  { href: "/oferta", label: "Oferta" },
+  { href: "/firma", label: "O nas" },
+  { href: "/kontakt", label: "Kontakt" },
+];
+---
+
+<nav class="navbar">
+  <div class="navbar-inner wrapper">
+    <div class="brand">
+      <a href="/">
+        <span><img src="/img/logo.svg" alt="KBM Projekt" /></span>
+        <span id="logo-part-1">KBM</span><span id="logo-part-2">PROJEKT</span>
+      </a>
+    </div>
+
+    <input type="checkbox" name="" id="toggle-menu" />
+    <label for="toggle-menu">&#9776;</label>
+
+    <ul>
+      {links.map((link) => (
+        <li><a href={link.href}>{link.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</nav>
