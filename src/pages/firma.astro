@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { products, forum } from "../data/products";
 ---
 
 <Layout>
@@ -37,10 +38,20 @@ import Layout from "../layouts/Layout.astro";
         na terenie całego kraju.
       </p>
       <p>
-        Ponadto nasza firma opracowała kalkulator doboru online dla instalacji
-        sanitarnych dostępny pod poniższym linkiem
+        Tworzymy też własne oprogramowanie dla branży: kalkulatory instalacji
+        KalkulatorPro, program do profili podłużnych sieci Altivo oraz forum
+        projektantów Deska Kreślarska. Na zamówienie piszemy narzędzia dla
+        biur projektowych, wykonawców, instalatorów i producentów, a w firmach
+        z branży wdrażamy agentów AI i automatyzację procesów.
       </p>
-      <a href="https://kalkulatorpro.pl"> kalkulatorpro.pl</a>
+      <div class="firm-links">
+        {products.map((p) => (
+          <a href={p.href} target="_blank" rel="noopener">{p.domain}</a>
+        ))}
+        <a href={forum.href} target="_blank" rel="noopener">Forum</a>
+        <a href="/aplikacje">Aplikacje na zamówienie</a>
+        <a href="/automatyzacja">AI i automatyzacja</a>
+      </div>
 
       <div class="firm-line"></div>
       <img class="firm-eng" src="/img/engineers.svg" alt="inżynierowie" />

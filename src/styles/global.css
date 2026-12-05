@@ -671,6 +671,21 @@ main {
   color: var(--ink);
   font-weight: 500;
 }
+.contact-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25em;
+}
+.contact-card a {
+  color: inherit;
+}
+.contact-card a:hover {
+  color: var(--accent-dark);
+}
 .contact-card img {
   height: 26px;
   width: 26px;
@@ -734,6 +749,13 @@ footer {
   font-size: 0.96rem;
   transition: color 0.2s ease;
 }
+.footer-col .footer-label {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 0.4em;
+}
 .footer-col a:hover {
   color: var(--accent);
 }
@@ -760,6 +782,267 @@ footer {
 }
 .footer-bottom .to-top:hover {
   color: var(--accent);
+}
+
+/* ============================================================
+   PRODUCTS (own tools) + APPS PAGE
+   ============================================================ */
+.products {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 28px 26px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.product:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+.product-tag {
+  font-family: "Montserrat", sans-serif;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+}
+.product h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0.2em 0 0;
+}
+.product-main {
+  color: inherit;
+}
+/* Whole tile clicks through to the product; social links sit above it. */
+.product-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.product p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+  flex: 1;
+}
+.product-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 0.6em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--line);
+}
+.product-link {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent-dark);
+}
+.product-socials {
+  display: flex;
+  gap: 0.4em;
+}
+.product-socials a {
+  position: relative;
+  z-index: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3em 0.8em;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.product-socials a:hover {
+  color: var(--accent-dark);
+  border-color: var(--accent);
+}
+
+.apps-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1em 1.5em;
+  margin-top: 2.2em;
+  text-align: center;
+}
+.apps-cta p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.header-apps {
+  background-image: var(--hero-overlay), url(/img/big_blueprint.jpg);
+  background-repeat: no-repeat;
+  background-size: cover, cover;
+  background-position: 60% 40%, 60% 40%;
+  min-height: 460px;
+  padding: 3.5em 0;
+  border-bottom: 4px solid var(--accent);
+  display: flex;
+  align-items: center;
+}
+.header-apps h1 {
+  font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  color: #fff;
+  margin: 0.6em 0 0.5em;
+  max-width: 22ch;
+}
+.header-apps .header-lead {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
+  max-width: 62ch;
+  margin: 0 0 1.6em;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.apps-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+.apps-card h3 {
+  position: relative;
+  padding-top: 16px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.5em;
+}
+.apps-card h3::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.apps-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.apps-steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6em;
+  padding: 0;
+}
+.apps-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 3.4em;
+}
+.apps-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.3em;
+  height: 2.3em;
+  display: grid;
+  place-items: center;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(0, 169, 239, 0.3);
+  border-radius: 50%;
+}
+.apps-steps h3 {
+  color: #fff;
+  font-size: 1.12rem;
+  margin: 0.2em 0 0.35em;
+}
+.apps-steps p {
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.header-ai {
+  background-image: var(--hero-overlay), url(/img/plans.jpg);
+}
+.section--tight {
+  padding-top: 0.5em;
+}
+.btn-soft {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  box-shadow: none;
+}
+.btn-soft:hover {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: none;
+}
+.apps-cta--secondary {
+  margin-top: 1.2em;
+}
+.apps-cta--secondary p {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.firm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em;
+  grid-column: 1;
+}
+.firm-links a {
+  font-size: 1.05rem;
+  margin-top: 0;
+}
+
+.footer-product {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 0.7em;
+}
+.footer-col .footer-social {
+  font-size: 0.82rem;
+  opacity: 0.75;
 }
 
 /* ============================================================
@@ -849,8 +1132,13 @@ footer {
   }
 
   .footer-grid {
-    grid-template-columns: 2fr 1fr 1.3fr;
-    gap: 3em;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4em 3em;
+  }
+  .products,
+  .apps-grid,
+  .apps-steps {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -886,8 +1174,16 @@ footer {
     background-color: var(--accent-soft);
     border-bottom-color: var(--accent);
   }
-  .cards {
+  .cards,
+  .products--3,
+  .apps-grid--3 {
     grid-template-columns: 1fr 1fr 1fr;
+  }
+  .apps-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: 1.8fr 1fr 1.2fr 1.2fr;
   }
   .contact-card p {
     font-size: 1.2rem;

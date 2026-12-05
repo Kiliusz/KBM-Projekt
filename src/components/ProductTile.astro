@@ -1,0 +1,41 @@
+---
+import type { Social } from "../data/products";
+
+interface Props {
+  tag: string;
+  title: string;
+  text: string;
+  href: string;
+  domain: string;
+  socials?: Social[];
+}
+
+const { tag, title, text, href, domain, socials = [] } = Astro.props;
+---
+
+<div class="product">
+  <span class="product-tag">{tag}</span>
+  <h3>
+    <a href={href} target="_blank" rel="noopener" class="product-main">{title}</a>
+  </h3>
+  <p>{text}</p>
+  <div class="product-foot">
+    <span class="product-link">{domain} ↗</span>
+    {
+      socials.length > 0 && (
+        <span class="product-socials">
+          {socials.map((s) => (
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener"
+              aria-label={`${title} – ${s.label}`}
+            >
+              {s.label}
+            </a>
+          ))}
+        </span>
+      )
+    }
+  </div>
+</div>

@@ -3,17 +3,25 @@ import Layout from "../layouts/Layout.astro";
 import ContactCard from "../components/ContactCard.astro";
 
 const cards = [
-  { img: "/img/phone.svg", alt: "Ikona telefonu", text: "+48 880 515 087" },
-  { img: "/img/mail.svg", alt: "Ikona maila", text: "biuro@kbmprojekt.pl" },
+  {
+    img: "/img/phone.svg",
+    alt: "Ikona telefonu",
+    text: '<span class="contact-label">Projekty i wykonawstwo instalacji</span><a href="tel:+48880515087">+48 880 515 087</a>',
+  },
+  {
+    img: "/img/phone.svg",
+    alt: "Ikona telefonu",
+    text: '<span class="contact-label">Aplikacje, AI i automatyzacja</span><a href="tel:+48508226216">+48 508 226 216</a>',
+  },
+  {
+    img: "/img/mail.svg",
+    alt: "Ikona maila",
+    text: '<span class="contact-label">E-mail</span><a href="mailto:biuro@kbmprojekt.pl">biuro@kbmprojekt.pl</a>',
+  },
   {
     img: "/img/address.svg",
     alt: "Ikona adresu",
-    text: "Szybowcowa 16/65 <br/>54-130 Wrocław",
-  },
-  {
-    img: "/img/data.svg",
-    alt: "Ikona danych",
-    text: "NIP: 8992617267 <br/>REGON: 367341484",
+    text: '<span class="contact-label">Adres i dane firmy</span>Szybowcowa 16/65, 54-130 Wrocław<br/>NIP: 8992617267 · REGON: 367341484',
   },
 ];
 ---

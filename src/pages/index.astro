@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import Card from "../components/Card.astro";
 import Branch from "../components/Branch.astro";
+import ProductTile from "../components/ProductTile.astro";
+import { products, forum } from "../data/products";
 
 const cards = [
   {
@@ -114,6 +116,25 @@ const branches = [
     </div>
     <div class="wrapper">
       {branches.map((branch) => <Branch {...branch} />)}
+    </div>
+  </section>
+
+  <section class="section" id="narzedzia">
+    <div class="wrapper section-intro">
+      <span class="kicker">Własne produkty</span>
+      <h2>Narzędzia i społeczność dla branży</h2>
+      <p>
+        Oprócz projektowania tworzymy oprogramowanie dla projektantów i
+        instalatorów. Wszystkie narzędzia działają online, bez instalacji.
+      </p>
+    </div>
+    <div class="wrapper products products--3">
+      {products.map((p) => <ProductTile {...p} />)}
+      <ProductTile {...forum} />
+    </div>
+    <div class="wrapper apps-cta">
+      <p>Potrzebujesz kalkulatora lub narzędzia dla swojej firmy?</p>
+      <a href="/aplikacje" class="btn">Zobacz ofertę aplikacji</a>
     </div>
   </section>
 </Layout>

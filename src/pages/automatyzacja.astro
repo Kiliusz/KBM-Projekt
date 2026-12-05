@@ -1,0 +1,165 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const strengths = [
+  {
+    title: "Znamy proces od środka",
+    text: "Przez lata projektowaliśmy instalacje: warunki przyłączenia, uzgodnienia, wkłady branżowe, zmiany w ostatniej chwili. Nie trzeba nam tłumaczyć, czym jest zestawienie czy opis techniczny.",
+  },
+  {
+    title: "Piszemy kod, nie tylko klikamy",
+    text: "Tworzymy własne oprogramowanie dla branży: kalkulatory instalacji KalkulatorPro i program do profili sieci Altivo. Gdy gotowe narzędzie nie wystarcza, dopisujemy integrację albo budujemy własne rozwiązanie.",
+  },
+  {
+    title: "AI przygotowuje, człowiek decyduje",
+    text: "Automatyzujemy żmudną część pracy. Decyzje projektowe, sprawdzenie i podpis zostają po stronie osoby z uprawnieniami.",
+  },
+];
+
+const areas = [
+  {
+    title: "Zapytania ofertowe",
+    text: "Agent czyta maile, przedmiary i PDF-y, wyciąga zakres i kluczowe parametry, a potem przygotowuje szkic wyceny do Twojej akceptacji.",
+  },
+  {
+    title: "Analiza dokumentów wejściowych",
+    text: "Warunki techniczne przyłączenia, MPZP, wytyczne inwestora i uzgodnienia zamienione w listę wymagań, terminów i ryzyk.",
+  },
+  {
+    title: "Opisy, zestawienia, kontrola",
+    text: "Szkice opisów technicznych i zestawień z danych projektu, w stylu Twojego biura. Przed wysyłką sprawdzenie, czy zestawienie zgadza się z opisem.",
+  },
+  {
+    title: "Wykonawstwo i zakupy",
+    text: "Porównywanie ofert hurtowni, zestawienia zamówień z projektu, protokoły i raporty z budowy przygotowane z notatek i zdjęć.",
+  },
+  {
+    title: "Asystent wiedzy firmy",
+    text: "Przeszukuje Twoje archiwalne projekty, katalogi producentów i wewnętrzne wytyczne. Odpowiada z podaniem źródła.",
+  },
+  {
+    title: "Automatyzacja przepływów",
+    text: "Poczta, arkusze, eksporty z CAD/BIM, CRM i kalendarz połączone w jeden ciąg: mniej przepisywania danych, mniej rzeczy, o których trzeba pamiętać.",
+  },
+];
+
+const steps = [
+  {
+    title: "Rozmowa lub warsztat",
+    text: "Na rozmowie albo warsztacie AI dla zespołu wskazujemy 2–3 miejsca, w których automatyzacja da największą oszczędność czasu.",
+  },
+  {
+    title: "Pilotaż",
+    text: "Wdrażamy jeden proces i mierzymy, ile godzin faktycznie oszczędza.",
+  },
+  {
+    title: "Wdrożenie i szkolenie",
+    text: "Rozszerzamy to, co działa, i uczymy zespół pracy z nowymi narzędziami.",
+  },
+  {
+    title: "Opieka",
+    text: "Pilnujemy, żeby automatyzacje działały, i dostosowujemy je do zmian w firmie.",
+  },
+];
+---
+
+<Layout
+  title="Automatyzacja i AI dla branży instalacyjnej | KBM Projekt"
+  description="Agenci AI i automatyzacje dla biur projektowych, wykonawców i instalatorów. Praktycy z branży, którzy programują: oferty, analiza dokumentów, zestawienia."
+>
+  <header class="header-apps header-ai">
+    <div class="wrapper">
+      <span class="eyebrow">AI i automatyzacja</span>
+      <h1>Agenci AI i automatyzacja dla biur projektowych i firm instalacyjnych</h1>
+      <p class="header-lead">
+        Wiemy, ile godzin zjadają zestawienia, opisy techniczne i przepisywanie
+        danych między programami, bo sami przez lata projektowaliśmy
+        instalacje. Dziś piszemy oprogramowanie i wdrażamy AI tam, gdzie
+        realnie oszczędza czas zespołu.
+      </p>
+      <div class="header-actions">
+        <a href="/kontakt" class="btn">Umów konsultację</a>
+        <a href="#obszary" class="btn btn-ghost">Co możemy zautomatyzować</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrapper section-intro">
+      <span class="kicker">Projektant i programista w jednym</span>
+      <h2>Rozumiemy branżę, nie tylko technologię</h2>
+      <p>
+        Większość firm wdrażających AI musi najpierw poznać Twoją pracę. My ją
+        wykonywaliśmy.
+      </p>
+    </div>
+    <div class="wrapper apps-grid apps-grid--3">
+      {
+        strengths.map((s) => (
+          <div class="apps-card">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--tight" id="obszary">
+    <div class="wrapper section-intro">
+      <span class="kicker">Co automatyzujemy</span>
+      <h2>Mniej przepisywania, więcej projektowania</h2>
+      <p>
+        Przykłady z codziennej pracy biur projektowych, wykonawców i instalatorów.
+        Każde wdrożenie dopasowujemy do Twoich procesów.
+      </p>
+    </div>
+    <div class="wrapper apps-grid apps-grid--3">
+      {
+        areas.map((a) => (
+          <div class="apps-card">
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="branches">
+    <div class="wrapper section-intro section-intro--light">
+      <span class="kicker">Jak zaczynamy</span>
+      <h2>Mały krok, mierzalny efekt</h2>
+    </div>
+    <ol class="wrapper apps-steps">
+      {
+        steps.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="wrapper section-intro">
+      <span class="kicker">Dane pod kontrolą</span>
+      <h2>Dokumentacja klientów pod pełną kontrolą</h2>
+      <p>
+        Dobieramy modele i miejsce przetwarzania do wymagań Twojej firmy i
+        Twoich klientów, łącznie z rozwiązaniami działającymi lokalnie.
+        Przed wdrożeniem ustalamy, jakie dane w ogóle trafiają do AI.
+      </p>
+    </div>
+    <div class="wrapper apps-cta">
+      <p>Które zadanie w Twojej firmie najbardziej się powtarza?</p>
+      <a href="/kontakt" class="btn">Porozmawiajmy o automatyzacji</a>
+    </div>
+    <div class="wrapper apps-cta apps-cta--secondary">
+      <p>Potrzebujesz całej aplikacji, a nie automatyzacji?</p>
+      <a href="/aplikacje" class="btn btn-soft">Aplikacje na zamówienie</a>
+    </div>
+  </section>
+</Layout>

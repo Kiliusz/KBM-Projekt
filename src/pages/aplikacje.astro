@@ -1,0 +1,125 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductTile from "../components/ProductTile.astro";
+import { products } from "../data/products";
+
+const audiences = [
+  {
+    title: "Biura projektowe",
+    text: "Kalkulatory i dobory oparte na normach, automatyczne zestawienia materiałów, generatory opisów technicznych, eksport do DXF i IFC. Dla branży sanitarnej i elektrycznej.",
+  },
+  {
+    title: "Wykonawcy i instalatorzy",
+    text: "Proste aplikacje w przeglądarce i na telefonie (PWA): protokoły prób szczelności i pomiarów elektrycznych, odbiory, dokumentacja zdjęciowa, raporty PDF.",
+  },
+  {
+    title: "Producenci i hurtownie",
+    text: "Konfiguratory i kalkulatory doboru produktów na Twoją stronę. Narzędzia dla działu technicznego i doradców, które skracają czas odpowiedzi na zapytanie.",
+  },
+  {
+    title: "Firmy budowlane",
+    text: "Narzędzia do konkretnych procesów: przedmiary z rysunków, rejestry usterek, przekazywanie dokumentacji powykonawczej. Tam, gdzie gotowe programy nie pasują.",
+  },
+];
+
+const steps = [
+  {
+    title: "Rozmowa",
+    text: "Poznajemy proces, który chcesz usprawnić, i liczymy, czy narzędzie się opłaci.",
+  },
+  {
+    title: "Prototyp",
+    text: "Pokazujemy działający szkic do przeklikania, zanim powstanie pełna wersja.",
+  },
+  {
+    title: "Wdrożenie",
+    text: "Aplikacja webowa z hostingiem, kontami użytkowników i integracjami, których potrzebujesz.",
+  },
+  {
+    title: "Rozwój",
+    text: "Poprawki i nowe funkcje na podstawie tego, jak ludzie faktycznie z niej korzystają.",
+  },
+];
+---
+
+<Layout
+  title="Aplikacje dla budownictwa i instalacji na zamówienie | KBM Projekt"
+  description="Tworzymy narzędzia webowe na zamówienie dla projektantów, wykonawców, instalatorów i producentów z branży sanitarnej, elektrycznej i budowlanej. Autorzy KalkulatorPro i Altivo."
+>
+  <header class="header-apps">
+    <div class="wrapper">
+      <span class="eyebrow">Oprogramowanie na zamówienie</span>
+      <h1>Dedykowane narzędzia dla budownictwa i instalacji</h1>
+      <p class="header-lead">
+        Na co dzień projektujemy instalacje, a narzędzia, których używamy,
+        piszemy sami. Robimy to także dla klientów: oprogramowanie, które
+        rozumie normy, obliczenia i realia budowy, bo tworzą je praktykujący
+        inżynierowie.
+      </p>
+      <div class="header-actions">
+        <a href="/kontakt" class="btn">Skonsultuj swój pomysł</a>
+        <a href="#produkty" class="btn btn-ghost">Zobacz nasze produkty</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrapper section-intro">
+      <span class="kicker">Dla kogo</span>
+      <h2>Projektowanie i wykonawstwo</h2>
+      <p>
+        Budujemy narzędzia dla każdego etapu inwestycji: od pierwszego
+        obliczenia po odbiór instalacji.
+      </p>
+    </div>
+    <div class="wrapper apps-grid">
+      {
+        audiences.map((a) => (
+          <div class="apps-card">
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="branches">
+    <div class="wrapper section-intro section-intro--light">
+      <span class="kicker">Jak pracujemy</span>
+      <h2>Od problemu do działającego narzędzia</h2>
+    </div>
+    <ol class="wrapper apps-steps">
+      {
+        steps.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section" id="produkty">
+    <div class="wrapper section-intro">
+      <span class="kicker">Sprawdź, jak to wygląda</span>
+      <h2>Nasze własne produkty</h2>
+      <p>
+        Działają publicznie, więc możesz je sprawdzić od razu. Twoje narzędzie
+        powstanie w ten sam sposób.
+      </p>
+    </div>
+    <div class="wrapper products">
+      {products.map((p) => <ProductTile {...p} />)}
+    </div>
+    <div class="wrapper apps-cta">
+      <p>Masz proces, który zjada godziny w arkuszu kalkulacyjnym?</p>
+      <a href="/kontakt" class="btn">Zapytaj o wycenę narzędzia</a>
+    </div>
+    <div class="wrapper apps-cta apps-cta--secondary">
+      <p>Chcesz zacząć od automatyzacji i agentów AI?</p>
+      <a href="/automatyzacja" class="btn btn-soft">AI i automatyzacja</a>
+    </div>
+  </section>
+</Layout>
