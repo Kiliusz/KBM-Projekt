@@ -6,6 +6,14 @@ export interface Social {
 // Own products of KBM Projekt, shared by the home page, /aplikacje, /firma and the footer.
 export const products = [
   {
+    tag: "Obliczenia cieplne",
+    title: "OZCpro",
+    text: "Obliczaj obciążenie cieplne pomieszczeń i charakterystykę energetyczną w jednym modelu budynku. Wczytaj rzut PDF i sprawdź pomieszczenia rozpoznane przez AI.",
+    href: "https://ozcpro.pl",
+    domain: "ozcpro.pl",
+    socials: [] as Social[],
+  },
+  {
     tag: "Kalkulatory",
     title: "KalkulatorPro",
     text: "Kalkulatory online dla instalacji grzewczych, wentylacyjnych, wod-kan, gazowych i elektrycznych: dobór średnic, opory, spadki ciśnień.",

@@ -1191,6 +1191,9 @@ footer {
 }
 
 @media only screen and (min-width: 1200px) {
+  .products--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .offer-img img {
     width: 17vw;
     height: 17vw;
